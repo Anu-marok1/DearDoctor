@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DearDoctor — Book doctor appointments, get prescriptions, order medicines, and manage your health — all in one place.">
+  <title>DearDoctor | Your Welcoming Health Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-page" class="login-page">
+    <div class="login-left">
+      <div class="login-logo-row">
+        <div class="login-logo-icon" style="display:flex;align-items:center;justify-content:center;color:#fff"><i data-lucide="activity" style="width:20px;height:20px;stroke-width:3px"></i></div>
+        <span class="login-logo-text">DearDoctor</span>
+      </div>
+      <h1 class="login-heading">Welcome back</h1>
+      <p class="login-subhead">Sign in to access your health dashboard</p>
+      <div class="login-tabs">
+        <div class="login-tab active" data-tab="login" id="lt-login">Sign In</div>
+        <div class="login-tab" data-tab="register" id="lt-register">Sign Up</div>
+      </div>
+      <form id="form-login" class="login-form">
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="inp-email" value="vaibhav@example.com" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="inp-pass" value="password123" placeholder="••••••••"></div>
+        <button type="button" class="btn btn-fill btn-lg btn-pill" id="btn-signin">Sign In →</button>
+      </form>
+      <form id="form-register" class="login-form" style="display:none">
+        <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="reg-name" placeholder="Your full name"></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="reg-email" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input type="tel" id="reg-phone" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="reg-pass" placeholder="Create a strong password"></div>
+        <button type="button" class="btn btn-fill btn-lg btn-pill" id="btn-signup">Create Account →</button>
+      </form>
+      <div class="login-divider">or continue with</div>
+      <div class="login-social">
+        <button type="button" class="btn btn-outline">🔵 Google</button>
+        <button type="button" class="btn btn-outline">🍎 Apple</button>
+      </div>
+      <div class="login-footer"><span id="login-foot">Don't have an account? <a href="#" id="go-register">Sign Up</a></span></div>
+    </div>
+    <div class="login-right">
+      <div class="login-right-pattern"></div>
+      <div class="login-right-content">
+        <div style="font-size:64px;margin-bottom:20px">🏥</div>
+        <h2 class="login-right-title">Your Health, Simplified</h2>
+        <p class="login-right-sub">Book appointments, consult online, get prescriptions — all in one platform.</p>
+        <div class="login-right-features">
+          <div class="login-feature"><div class="login-feature-icon">📅</div> Book appointments instantly</div>
+          <div class="login-feature"><div class="login-feature-icon">📹</div> Video consultations from home</div>
+          <div class="login-feature"><div class="login-feature-icon">💊</div> Digital prescriptions & pharmacy</div>
+          <div class="login-feature"><div class="login-feature-icon">📊</div> Track your health journey</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app" style="display:none">
+    <div class="rail-overlay" id="rail-overlay"></div>
+    <aside class="rail" id="rail">
+      <div class="rail-logo" title="DearDoctor" onclick="navigateTo('dashboard')" style="cursor:pointer">
+        <svg viewBox="0 0 28 28" fill="none"><rect x="4" y="11" width="20" height="6" rx="2" fill="#14b8a6"/><rect x="11" y="4" width="6" height="20" rx="2" fill="#14b8a6"/></svg>
+        <span class="pulse-ring"></span>
+      </div>
+      <div class="rail-sep"></div>
+      <nav class="rail-nav">
+        <div class="rail-item active" data-p="dashboard" id="ri-dashboard"><i data-lucide="layout-dashboard"></i><span class="rail-tooltip">Dashboard</span></div>
+        <div class="rail-item" data-p="doctors" id="ri-doctors"><i data-lucide="search"></i><span class="rail-tooltip">Find Doctors</span></div>
+        <div class="rail-item" data-p="appointments" id="ri-appointments"><i data-lucide="calendar"></i><span class="rail-tooltip">Appointments</span><span class="rail-badge-num">2</span></div>
+        <div class="rail-item" data-p="prescriptions" id="ri-prescriptions"><i data-lucide="pill"></i><span class="rail-tooltip">Prescriptions</span></div>
+        <div class="rail-item" data-p="reports" id="ri-reports"><i data-lucide="file-text"></i><span class="rail-tooltip">Medical Reports</span></div>
+        <div class="rail-sep"></div>
+        <div class="rail-item" data-p="pharmacy" id="ri-pharmacy"><i data-lucide="shopping-bag"></i><span class="rail-tooltip">Pharmacy</span></div>
+        <div class="rail-item" data-p="telemedicine" id="ri-telemedicine"><i data-lucide="video"></i><span class="rail-tooltip">Telemedicine</span></div>
+        <div class="rail-item" data-p="payments" id="ri-payments"><i data-lucide="credit-card"></i><span class="rail-tooltip">Payments</span></div>
+        <div class="rail-sep"></div>
+        <div class="rail-item" data-p="notifications" id="ri-notifications"><i data-lucide="bell"></i><span class="rail-tooltip">Notifications</span><span class="rail-badge-num">3</span></div>
+        <div class="rail-item" data-p="analytics" id="ri-analytics"><i data-lucide="trending-up"></i><span class="rail-tooltip">Analytics</span></div>
+      </nav>
+      <div class="rail-footer">
+        <div class="rail-item" data-p="profile" id="ri-profile"><i data-lucide="user"></i><span class="rail-tooltip">Profile</span></div>
+        <div class="rail-item" data-p="admin" id="ri-admin"><i data-lucide="shield"></i><span class="rail-tooltip">Admin</span></div>
+        <div class="rail-avatar" style="background:linear-gradient(135deg,#0f766e,#14b8a6)" id="ri-avatar" title="Vaibhav Sharma">VS</div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="header">
+        <div class="header-left">
+          <button class="mobile-toggle" id="mob-toggle">☰</button>
+          <span class="logo-btn" onclick="navigateTo('dashboard')" style="font-family:'Outfit';font-weight:900;background:linear-gradient(135deg, var(--primary) 30%, var(--primary-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:20px;margin-right:12px;letter-spacing:-0.8px;display:flex;align-items:center;gap:8px;cursor:pointer">
+            <span class="logo-badge-icon" style="-webkit-text-fill-color:initial;color:#fff;background:linear-gradient(135deg, var(--primary), var(--primary-light));width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(13,116,110,0.25)"><i data-lucide="activity" style="width:16px;height:16px;stroke-width:3px"></i></span>
+            DearDoctor
+          </span>
+          <span style="color:var(--border-default);font-size:16px;margin-right:12px">/</span>
+          <h2 class="header-title" id="h-title">Dashboard</h2>
+          <span class="header-crumb" id="h-crumb"></span>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <span class="s-icon">🔍</span>
+            <input type="text" placeholder="Search doctors, medicines..." id="global-search">
+            <button class="search-btn" id="btn-global-search">Search</button>
+          </div>
+          <button class="hdr-btn" id="hdr-notif" title="Notifications">🔔<span class="dot"></span></button>
+          <button class="btn-cta" id="hdr-book">📅 Book Now</button>
+        </div>
+      </header>
+      <div class="page" id="page-root"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast-box" id="toast-root"></div>
+
+  <script src="js/data.js?v=10.0"></script>
+  <script src="js/app.js?v=10.0"></script>
+</body>
+</html>
